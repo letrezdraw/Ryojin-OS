@@ -18,7 +18,7 @@
 
 **Ryojin OS** is a high-performance Linux gaming distribution engineered for competitive esports players, high-refresh-rate desktop gamers, and power users.
 
-Built on top of **CachyOS (`x86_64-v3`/`v4`)**, **Hyprland**, and **Gamescope**, Ryojin OS combines rolling-release graphics velocity with **BTRFS + Limine** atomic snapshot recovery, an opt-in **Jarvis AI** system daemon with zero background overhead when disabled, and one-click **UEFI Windows dual-booting** for kernel-level anti-cheat titles.
+Built on top of **CachyOS (`x86_64-v3`/`v4`)**, **Hyprland**, and **Gamescope**, Ryojin OS combines rolling-release graphics velocity with **BTRFS + Limine** atomic snapshot recovery, an opt-in **Flame AI** system daemon with zero background overhead when disabled, and one-click **UEFI Windows dual-booting** for kernel-level anti-cheat titles.
 
 ---
 
@@ -27,7 +27,7 @@ Built on top of **CachyOS (`x86_64-v3`/`v4`)**, **Hyprland**, and **Gamescope**,
 * **🚀 Ultra-Low-Latency Kernel & Scheduling:** Powered by `linux-cachyos` (Clang ThinLTO, `1000Hz`, `PREEMPT`, native `/dev/ntsync`) and `sched_ext` (`scx_lavd`) to prioritize frame pacing and 1%/0.1% lows.
 * **🖥️ Competitive Display Pipeline:** Pre-configured **Hyprland** (`allow_tearing`, fullscreen VRR, zero-bloat window rules) paired with `ryojin-scope` (Gamescope wrapper) for clean HDR10 and multi-monitor cursor confinement.
 * **🛡️ Atomic Rollbacks Without Immutability Friction:** Automated **BTRFS + Snapper** pre/post-update snapshots exposed directly in the **Limine UEFI** bootloader—recover from a broken GPU driver in under 30 seconds while keeping full `pacman` flexibility.
-* **🤖 Opt-In "Jarvis" AI Subsystem:** Modular `systemd` target (`jarvis.target`) selected during first-boot OOBE.
+* **🤖 Opt-In "Flame" AI Subsystem:** Modular `systemd` target (`Flame.target`) selected during first-boot OOBE.
   * **Pure Gaming Mode:** `0 MB` RAM, `0 MB` VRAM, `0` background processes.
   * **Tactical Mode:** Local (`llama.cpp`) or Hybrid Cloud inference with voice control (`faster-whisper` + `piper-tts`), strict Polkit/D-Bus security, and automatic `< 250ms` VRAM eviction when a fullscreen game launches.
 * **🔄 Seamless Windows Dual-Boot:** One-click and voice-activated `reboot-to-windows` via `efibootmgr --bootnext`, plus automated `ntfs3` + Proton `compatdata` symlink management so you never have to download games twice.
@@ -43,7 +43,7 @@ Ryojin/
 │   ├── ryojin-hyprland-config/
 │   ├── ryojin-gaming-env/
 │   ├── ryojin-dualboot-utils/
-│   └── ryojin-jarvis-suite/
+│   └── ryojin-Flame-suite/
 ├── scripts/                   # Build, repo-add, and QEMU/KVM testing scripts
 ├── docs/                      # Architecture specs & benchmark reports
 │   └── custom_gaming_os_blueprint.md
@@ -82,7 +82,7 @@ sudo mkarchiso -v -w /tmp/ryojin-work -o ./out ./archiso
 * \[x\] **Architecture & Engineering Specification (`v1.0`)**
 * \[ \] **Phase 1:** Core CachyOS + Hyprland dotfiles, `sysctl` tuning, and `ryojin-scope` wrapper
 * \[ \] **Phase 2:** `reboot-to-windows`, Polkit rules, and `ryojin-ntfs-compat.service`
-* \[ \] **Phase 3:** First-boot OOBE wizard, Jarvis D-Bus broker, and Hyprland VRAM watchdog
+* \[ \] **Phase 3:** First-boot OOBE wizard, Flame D-Bus broker, and Hyprland VRAM watchdog
 * \[ \] **Phase 4:** Automated `mkarchiso` CI pipeline and SteamOS 3 / Bazzite benchmark suite
 
 ---

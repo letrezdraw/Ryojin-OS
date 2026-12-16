@@ -2,7 +2,7 @@
 
 **Version:** 3.0 (Final Production Blueprint)\
 **Target Microarchitecture:** `x86_64-v3` / `x86_64-v4` (AVX2 / AVX-512)\
-**Core Stack:** CachyOS (Arch Linux) + Hyprland + Gamescope + Proton/UMU + Modular "Jarvis" AI + Seamless UEFI Dual-Boot
+**Core Stack:** CachyOS (Arch Linux) + Hyprland + Gamescope + Proton/UMU + Modular "Flame" AI + Seamless UEFI Dual-Boot
 
 ---
 
@@ -13,7 +13,7 @@
  3. [High-Level System Architecture](#3-high-level-system-architecture)
  4. [Low-Level OS, Kernel & Graphics Pipeline](#4-low-level-os-kernel--graphics-pipeline)
  5. [Storage Topology & Atomic Recovery (BTRFS + Limine)](#5-storage-topology--atomic-recovery)
- 6. [Modular "Jarvis" AI Subsystem (Zero-Overhead & Hardened)](#6-modular-jarvis-ai-subsystem)
+ 6. [Modular "Flame" AI Subsystem (Zero-Overhead & Hardened)](#6-modular-flame-ai-subsystem)
  7. [Seamless Windows Dual-Boot & Shared Game Storage](#7-seamless-windows-dual-boot--shared-game-storage)
  8. [Reproducible ISO & CI/CD Packaging (`archiso` + Calamares)](#8-reproducible-iso--cicd-packaging)
  9. [Quality Assurance, Telemetry & Release Gating](#9-quality-assurance-telemetry--release-gating)
@@ -23,12 +23,12 @@
 
 ## 1. Executive Summary & Core Tenets
 
-**Ryojin OS** is an industry-grade, bare-metal-feel Linux gaming distribution engineered for competitive esports players, hardware enthusiasts, and power users. While console-first distributions lock down the root filesystem or prioritize controller-only interfaces, Ryojin OS merges the raw scheduling throughput of **CachyOS**, the deterministic low-latency frame pacing of **Hyprland + Gamescope**, a strictly opt-in **AI system daemon ("Jarvis")**, and frictionless **UEFI Windows interoperability** for kernel-level anti-cheat titles.
+**Ryojin OS** is an industry-grade, bare-metal-feel Linux gaming distribution engineered for competitive esports players, hardware enthusiasts, and power users. While console-first distributions lock down the root filesystem or prioritize controller-only interfaces, Ryojin OS merges the raw scheduling throughput of **CachyOS**, the deterministic low-latency frame pacing of **Hyprland + Gamescope**, a strictly opt-in **AI system daemon ("Flame")**, and frictionless **UEFI Windows interoperability** for kernel-level anti-cheat titles.
 
 ### Core Engineering Tenets
 
 1. **Deterministic Frame Pacing Over Peak FPS:** Eliminate micro-stutter and input lag via `sched_ext` (`scx_lavd`), native `ntsync`, expanded shader caches, and direct scanout tearing.
-2. **Verifiable Zero-Overhead Modularity:** When disabled, the Jarvis AI stack is masked at the `systemd` level—guaranteeing **$0.0\%$ CPU, $0\text{ MB}$ RAM, and $0\text{ MB}$ VRAM** footprint.
+2. **Verifiable Zero-Overhead Modularity:** When disabled, the Flame AI stack is masked at the `systemd` level—guaranteeing **$0.0\%$ CPU, $0\text{ MB}$ RAM, and $0\text{ MB}$ VRAM** footprint.
 3. **Atomic Recoverability Without Immutability Friction:** Pair rolling-release graphics stacks (Mesa/NVIDIA) with automated **BTRFS + Snapper + Limine** bootable snapshots.
 4. **First-Class Hybrid Computing:** Treat Windows 11 dual-booting (for Vanguard, Ricochet, and kernel-level EAC) as a single-click or voice-triggered UEFI state transition with shared game storage.
 
@@ -44,7 +44,7 @@
 | **Display Compositor** | Gamescope + KDE | Gamescope + KDE/GNOME | KDE / GNOME | **Hyprland (Tearing/VRR) + Nested Gamescope** |
 | **Package Velocity** | Slow (Valve QA gated) | Fast (Image-based) | Fast (Maintainer) | **Immediate (Upstream + CachyOS Repo)** |
 | **Windows Dual-Boot** | Unsupported / Fragile | Manual Setup | Manual Setup | **Native 1-Click `efibootmgr` + Shared Storage** |
-| **OS-Level AI Control** | None | None | None | **Opt-In Modular `systemd` Daemon (Jarvis)** |
+| **OS-Level AI Control** | None | None | None | **Opt-In Modular `systemd` Daemon (Flame)** |
 | **Target Audience** | Handheld / Living Room | Console-PC / Appliance | Desktop / Streamer | **Enthusiast, Competitive & Power Gamer** |
 
 ---
@@ -54,7 +54,7 @@
 ```text
 +-----------------------------------------------------------------------------------+
 |                              USER SPACE & LAUNCHERS                               |
-|  [Steam / Proton-CachyOS]  [Heroic / Lutris / UMU]  [Jarvis AI (Opt-In Masked)]   |
+|  [Steam / Proton-CachyOS]  [Heroic / Lutris / UMU]  [Flame AI (Opt-In Masked)]   |
 +-----------------------------------------------------------------------------------+
 |                            COMPOSITOR & IPC LAYER                                 |
 |   [Hyprland (Wayland, VRR, Tearing)] <---> [Gamescope Micro-Compositor (HDR)]     |
@@ -154,26 +154,26 @@ Ryojin OS uses a strict **BTRFS subvolume layout** paired with **Limine** and `l
 
 ---
 
-## 6. Modular "Jarvis" AI Subsystem
+## 6. Modular "Flame" AI Subsystem
 
 ### 6.1 First-Boot OOBE & Zero-Overhead Masking
 
 A lightweight **GTK4/Libadwaita** or **Quickshell** Out-Of-Box Experience (OOBE) wizard runs once on initial login:
 
-* **Pure Gaming Mode (Default):** Runs `systemctl mask jarvis.target jarvis-inference.service jarvis-voice.service`. Guarantees $0\text{ MB}$ RAM/VRAM overhead.
-* **Jarvis Tactical Mode:** Enables `jarvis.target`. Supports **Hybrid Cloud API** (100% local VRAM reserved for games) or **Local Quantized Inference** (`llama.cpp` running Qwen 2.5/3 7B `Q4_K_M`) + `faster-whisper` (STT) + `piper-tts` (TTS).
+* **Pure Gaming Mode (Default):** Runs `systemctl mask Flame.target Flame-inference.service Flame-voice.service`. Guarantees $0\text{ MB}$ RAM/VRAM overhead.
+* **Flame Tactical Mode:** Enables `Flame.target`. Supports **Hybrid Cloud API** (100% local VRAM reserved for games) or **Local Quantized Inference** (`llama.cpp` running Qwen 2.5/3 7B `Q4_K_M`) + `faster-whisper` (STT) + `piper-tts` (TTS).
 
 ### 6.2 Capability-Based Security (No Raw Shell Access)
 
-To prevent prompt-injection exploits, `jarvisd` runs as an unprivileged user (`User=jarvis`) and communicates **only** through a schema-validated D-Bus/MCP broker.
+To prevent prompt-injection exploits, `Flamed` runs as an unprivileged user (`User=Flame`) and communicates **only** through a schema-validated D-Bus/MCP broker.
 
-#### `/etc/polkit-1/rules.d/50-ryojin-jarvis.rules`
+#### `/etc/polkit-1/rules.d/50-ryojin-Flame.rules`
 
 ```javascript
 polkit.addRule(function(action, subject) {
     if ((action.id == "org.ryojin.power.reboot-to-windows" ||
          action.id == "org.ryojin.gaming.set-profile") &&
-        (subject.isInGroup("wheel") || subject.user == "jarvis")) {
+        (subject.isInGroup("wheel") || subject.user == "Flame")) {
         return polkit.Result.YES;
     }
 });
@@ -238,7 +238,7 @@ All custom configurations are packaged as `.pkg.tar.zst` artifacts inside `ryoji
 1. `ryojin-hyprland-config` — Hyprland, Waybar, Rofi, and Ryojin theme assets.
 2. `ryojin-gaming-env` — `sysctl`, `environment.d`, `udev` controller rules, and `ryojin-scope` wrapper.
 3. `ryojin-dualboot-utils` — `reboot-to-windows`, Polkit rules, and `ryojin-ntfs-compat.service`.
-4. `ryojin-jarvis-suite` — `jarvis.target`, unprivileged `jarvisd`, VRAM watchdog, and OOBE wizard.
+4. `ryojin-Flame-suite` — `Flame.target`, unprivileged `Flamed`, VRAM watchdog, and OOBE wizard.
 
 ### `archiso` Profile Structure
 
@@ -266,7 +266,7 @@ Every `v1.0+` release candidate must pass the following automated and bare-metal
 
 1. **Virtualized CI Gate (QEMU/KVM + OVMF UEFI):**
    * Unattended Calamares installation with BTRFS subvolumes and Limine bootloader succeeds with zero errors.
-   * Pure Gaming Mode (`jarvis.target` masked) shows $< 1\text{ MB}$ RSS delta compared to a clean CachyOS + Hyprland baseline.
+   * Pure Gaming Mode (`Flame.target` masked) shows $< 1\text{ MB}$ RSS delta compared to a clean CachyOS + Hyprland baseline.
 2. **Performance & Frame-Pacing Gate (`MangoHud` + `PresentMon`):**
    * **1% Low** and **0.1% Low FPS** across Vulkan native, DX12 (`VKD3D-Proton`), and DX11 (`DXVK`) benchmarks must match or exceed SteamOS 3 and stay within $\le 3\%$ of Windows 11.
    * **VRAM Eviction Latency:** Local LLM weights must release VRAM in $< 250\text{ms}$ upon fullscreen game launch.
@@ -279,5 +279,5 @@ Every `v1.0+` release candidate must pass the following automated and bare-metal
 
 * **Phase 1 — Core Foundation (Weeks 1–2):** Deploy CachyOS + Hyprland + Limine on bare metal; validate `scx_lavd`, `99-ryojin-gaming.conf`, and `ryojin-scope`.
 * **Phase 2 — Dual-Boot & Storage (Week 3):** Finalize `reboot-to-windows`, Polkit policies, and `ryojin-ntfs-compat.service`.
-* **Phase 3 — Jarvis AI & OOBE (Weeks 4–6):** Implement the GTK4/Quickshell OOBE wizard, capability-scoped D-Bus/MCP broker, and Hyprland VRAM watchdog.
+* **Phase 3 — Flame AI & OOBE (Weeks 4–6):** Implement the GTK4/Quickshell OOBE wizard, capability-scoped D-Bus/MCP broker, and Hyprland VRAM watchdog.
 * **Phase 4 — Packaging & ISO Release (Weeks 7–8):** Publish `ryojin-core-repo`, build the reproducible ISO via `mkarchiso`, and execute the full QA benchmark suite.
